@@ -1292,7 +1292,7 @@ void sc1PGameSetupStageAll(void)
     sSC1PGameBonusStatInvincibleTimer = 0;
     gSC1PGameBonusBrosCalamity = FALSE;
 
-    for (i = 0; i < ((ARRAY_COUNT(gSC1PGameBonusAttackIDCount) + ARRAY_COUNT(gSC1PGameBonusDefendIDCount)) / 2); i++)
+    for (i = 0; i < ((ARRAY_COUNT(gSC1PGameBonusAttackIDCount) + nFTStatusAttackIDEnumCount) / 2); i++)
     {
         gSC1PGameBonusAttackIDCount[i] = gSC1PGameBonusDefendIDCount[i] = 0;
     }
@@ -2255,7 +2255,7 @@ void sc1PGameAppendBonusStats(void)
 loop_item_strike:
     is_item_strike = FALSE;
 
-    for (i = nFTStatusAttackIDAttackStart; i < ARRAY_COUNT(gSC1PGameBonusDefendIDCount); i++)
+    for (i = nFTStatusAttackIDAttackStart; i < nFTStatusAttackIDEnumCount; i++)
     {
         if (gSC1PGameBonusDefendIDCount[i] != 0)
         {
@@ -2314,7 +2314,7 @@ check_shieldbreaker:
     }
     if ((gSC1PGameBonusDefendIDCount[nFTStatusAttackIDThrowF] != 0) || (gSC1PGameBonusDefendIDCount[nFTStatusAttackIDThrowB] != 0))
     {
-        for (i = nFTStatusAttackIDAttackStart; i < ARRAY_COUNT(gSC1PGameBonusDefendIDCount); i++)
+        for (i = nFTStatusAttackIDAttackStart; i < nFTStatusAttackIDEnumCount; i++)
         {
             if ((i != nFTStatusAttackIDThrowF) && (i != nFTStatusAttackIDThrowB) && (gSC1PGameBonusDefendIDCount[i] != 0))
             {
@@ -2335,7 +2335,7 @@ check_hawk:
         // Shooter
         gSCManagerSceneData.bonus_get_mask[0] |= SC1PGAME_BONUS_MASK0_SHOOTER;
     }
-    for (i = nFTStatusAttackIDAttackStart; i < nFTStatusAttackIDJabStart; i++)
+    for (i = nFTStatusAttackIDAttackStart; i <= nFTStatusAttackIDNormalEnd; i++)
     {
         if (gSC1PGameBonusDefendIDCount[i] != 0)
         {
@@ -2461,7 +2461,7 @@ check_hawk:
 check_itemthrow:
     is_thrown_item = FALSE;
 
-    for (i = nFTStatusAttackIDAttackStart; i < ARRAY_COUNT(gSC1PGameBonusDefendIDCount); i++)
+    for (i = nFTStatusAttackIDAttackStart; i < nFTStatusAttackIDEnumCount; i++)
     {
         if (gSC1PGameBonusDefendIDCount[i] != 0)
         {
@@ -2491,7 +2491,7 @@ check_smash:
     }
     special_count = 0;
 
-    for (i = nFTStatusAttackIDAttackStart; i < ARRAY_COUNT(gSC1PGameBonusDefendIDCount); i++)
+    for (i = nFTStatusAttackIDAttackStart; i < nFTStatusAttackIDEnumCount; i++)
     {
         if (gSC1PGameBonusDefendIDCount[i] != 0)
         {
